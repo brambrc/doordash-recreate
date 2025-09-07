@@ -1,0 +1,608 @@
+import '../models/restaurant.dart';
+import '../models/food_item.dart';
+import '../models/user.dart';
+import '../models/order.dart';
+
+class MockDataService {
+  static List<Restaurant> getRestaurants() {
+    return [
+      Restaurant(
+        id: '1',
+        name: 'McDonald\'s',
+        description: 'Fast food restaurant serving burgers, fries, and more',
+        imageUrl: 'https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=400',
+        coverImageUrl: 'https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=800',
+        rating: 4.2,
+        reviewCount: 2453,
+        categories: ['Fast Food', 'Burgers', 'American'],
+        address: '123 Main St, San Francisco, CA',
+        latitude: 37.7749,
+        longitude: -122.4194,
+        deliveryFee: 2.99,
+        minimumOrder: 10.0,
+        deliveryTime: 25,
+        isOpen: true,
+        isFeatured: true,
+        hasPromo: true,
+        promoText: '20% off your first order',
+        discountPercentage: 20.0,
+        menu: getMcDonaldsMenu(),
+        popularItems: ['big-mac', 'large-fries', 'mcnuggets-10'],
+        hours: RestaurantHours(schedule: {
+          'monday': TimeRange(start: TimeOfDay(hour: 6, minute: 0), end: TimeOfDay(hour: 23, minute: 0)),
+          'tuesday': TimeRange(start: TimeOfDay(hour: 6, minute: 0), end: TimeOfDay(hour: 23, minute: 0)),
+          'wednesday': TimeRange(start: TimeOfDay(hour: 6, minute: 0), end: TimeOfDay(hour: 23, minute: 0)),
+          'thursday': TimeRange(start: TimeOfDay(hour: 6, minute: 0), end: TimeOfDay(hour: 23, minute: 0)),
+          'friday': TimeRange(start: TimeOfDay(hour: 6, minute: 0), end: TimeOfDay(hour: 0, minute: 0)),
+          'saturday': TimeRange(start: TimeOfDay(hour: 6, minute: 0), end: TimeOfDay(hour: 0, minute: 0)),
+          'sunday': TimeRange(start: TimeOfDay(hour: 6, minute: 0), end: TimeOfDay(hour: 23, minute: 0)),
+        }),
+      ),
+      Restaurant(
+        id: '2',
+        name: 'Chipotle Mexican Grill',
+        description: 'Mexican cuisine with fresh, responsibly sourced ingredients',
+        imageUrl: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400',
+        coverImageUrl: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=800',
+        rating: 4.5,
+        reviewCount: 1876,
+        categories: ['Mexican', 'Fast Casual', 'Healthy'],
+        address: '456 Oak Ave, San Francisco, CA',
+        latitude: 37.7849,
+        longitude: -122.4094,
+        deliveryFee: 0.0,
+        minimumOrder: 15.0,
+        deliveryTime: 30,
+        isOpen: true,
+        isFeatured: false,
+        hasPromo: false,
+        menu: getChipotleMenu(),
+        popularItems: ['chicken-bowl', 'guacamole', 'chips-salsa'],
+        hours: RestaurantHours(schedule: {
+          'monday': TimeRange(start: TimeOfDay(hour: 10, minute: 45), end: TimeOfDay(hour: 22, minute: 0)),
+          'tuesday': TimeRange(start: TimeOfDay(hour: 10, minute: 45), end: TimeOfDay(hour: 22, minute: 0)),
+          'wednesday': TimeRange(start: TimeOfDay(hour: 10, minute: 45), end: TimeOfDay(hour: 22, minute: 0)),
+          'thursday': TimeRange(start: TimeOfDay(hour: 10, minute: 45), end: TimeOfDay(hour: 22, minute: 0)),
+          'friday': TimeRange(start: TimeOfDay(hour: 10, minute: 45), end: TimeOfDay(hour: 22, minute: 0)),
+          'saturday': TimeRange(start: TimeOfDay(hour: 10, minute: 45), end: TimeOfDay(hour: 22, minute: 0)),
+          'sunday': TimeRange(start: TimeOfDay(hour: 10, minute: 45), end: TimeOfDay(hour: 22, minute: 0)),
+        }),
+      ),
+      Restaurant(
+        id: '3',
+        name: 'Starbucks',
+        description: 'Coffee house chain serving premium coffee and light bites',
+        imageUrl: 'https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=400',
+        coverImageUrl: 'https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=800',
+        rating: 4.3,
+        reviewCount: 3201,
+        categories: ['Coffee', 'Breakfast', 'Cafe'],
+        address: '789 Pine St, San Francisco, CA',
+        latitude: 37.7949,
+        longitude: -122.3994,
+        deliveryFee: 1.99,
+        minimumOrder: 5.0,
+        deliveryTime: 15,
+        isOpen: true,
+        isFeatured: true,
+        hasPromo: false,
+        menu: getStarbucksMenu(),
+        popularItems: ['iced-coffee', 'caramel-macchiato', 'blueberry-muffin'],
+        hours: RestaurantHours(schedule: {
+          'monday': TimeRange(start: TimeOfDay(hour: 5, minute: 30), end: TimeOfDay(hour: 21, minute: 0)),
+          'tuesday': TimeRange(start: TimeOfDay(hour: 5, minute: 30), end: TimeOfDay(hour: 21, minute: 0)),
+          'wednesday': TimeRange(start: TimeOfDay(hour: 5, minute: 30), end: TimeOfDay(hour: 21, minute: 0)),
+          'thursday': TimeRange(start: TimeOfDay(hour: 5, minute: 30), end: TimeOfDay(hour: 21, minute: 0)),
+          'friday': TimeRange(start: TimeOfDay(hour: 5, minute: 30), end: TimeOfDay(hour: 21, minute: 0)),
+          'saturday': TimeRange(start: TimeOfDay(hour: 6, minute: 0), end: TimeOfDay(hour: 21, minute: 0)),
+          'sunday': TimeRange(start: TimeOfDay(hour: 6, minute: 0), end: TimeOfDay(hour: 20, minute: 0)),
+        }),
+      ),
+      Restaurant(
+        id: '4',
+        name: 'The Cheesecake Factory',
+        description: 'American restaurant with an extensive menu and famous cheesecakes',
+        imageUrl: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400',
+        coverImageUrl: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=800',
+        rating: 4.4,
+        reviewCount: 987,
+        categories: ['American', 'Desserts', 'Casual Dining'],
+        address: '321 Market St, San Francisco, CA',
+        latitude: 37.7649,
+        longitude: -122.4294,
+        deliveryFee: 3.99,
+        minimumOrder: 25.0,
+        deliveryTime: 45,
+        isOpen: true,
+        isFeatured: false,
+        hasPromo: true,
+        promoText: 'Free delivery on orders over \$30',
+        menu: getCheesecakeFactoryMenu(),
+        popularItems: ['original-cheesecake', 'chicken-parmesan', 'caesar-salad'],
+        hours: RestaurantHours(schedule: {
+          'monday': TimeRange(start: TimeOfDay(hour: 11, minute: 0), end: TimeOfDay(hour: 23, minute: 0)),
+          'tuesday': TimeRange(start: TimeOfDay(hour: 11, minute: 0), end: TimeOfDay(hour: 23, minute: 0)),
+          'wednesday': TimeRange(start: TimeOfDay(hour: 11, minute: 0), end: TimeOfDay(hour: 23, minute: 0)),
+          'thursday': TimeRange(start: TimeOfDay(hour: 11, minute: 0), end: TimeOfDay(hour: 23, minute: 0)),
+          'friday': TimeRange(start: TimeOfDay(hour: 11, minute: 0), end: TimeOfDay(hour: 0, minute: 30)),
+          'saturday': TimeRange(start: TimeOfDay(hour: 10, minute: 0), end: TimeOfDay(hour: 0, minute: 30)),
+          'sunday': TimeRange(start: TimeOfDay(hour: 10, minute: 0), end: TimeOfDay(hour: 23, minute: 0)),
+        }),
+      ),
+      Restaurant(
+        id: '5',
+        name: 'Panda Express',
+        description: 'Fast casual Chinese-American cuisine',
+        imageUrl: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?w=400',
+        coverImageUrl: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?w=800',
+        rating: 4.1,
+        reviewCount: 1654,
+        categories: ['Chinese', 'Fast Casual', 'Asian'],
+        address: '654 Union St, San Francisco, CA',
+        latitude: 37.7549,
+        longitude: -122.4394,
+        deliveryFee: 2.49,
+        minimumOrder: 12.0,
+        deliveryTime: 20,
+        isOpen: true,
+        isFeatured: false,
+        hasPromo: false,
+        menu: getPandaExpressMenu(),
+        popularItems: ['orange-chicken', 'chow-mein', 'fried-rice'],
+        hours: RestaurantHours(schedule: {
+          'monday': TimeRange(start: TimeOfDay(hour: 10, minute: 30), end: TimeOfDay(hour: 21, minute: 30)),
+          'tuesday': TimeRange(start: TimeOfDay(hour: 10, minute: 30), end: TimeOfDay(hour: 21, minute: 30)),
+          'wednesday': TimeRange(start: TimeOfDay(hour: 10, minute: 30), end: TimeOfDay(hour: 21, minute: 30)),
+          'thursday': TimeRange(start: TimeOfDay(hour: 10, minute: 30), end: TimeOfDay(hour: 21, minute: 30)),
+          'friday': TimeRange(start: TimeOfDay(hour: 10, minute: 30), end: TimeOfDay(hour: 22, minute: 0)),
+          'saturday': TimeRange(start: TimeOfDay(hour: 10, minute: 30), end: TimeOfDay(hour: 22, minute: 0)),
+          'sunday': TimeRange(start: TimeOfDay(hour: 10, minute: 30), end: TimeOfDay(hour: 21, minute: 30)),
+        }),
+      ),
+    ];
+  }
+
+  static List<FoodItem> getMcDonaldsMenu() {
+    return [
+      FoodItem(
+        id: 'big-mac',
+        name: 'Big Mac®',
+        description: 'Two all-beef patties, special sauce, lettuce, cheese, pickles, onions on a sesame seed bun.',
+        price: 5.99,
+        imageUrl: 'https://images.unsplash.com/photo-1550547660-d9450f859349?w=400',
+        category: 'Burgers',
+        tags: ['Popular', 'Signature'],
+        isPopular: true,
+        preparationTime: 8,
+        rating: 4.3,
+        reviewCount: 1245,
+        options: [
+          FoodItemOption(
+            id: 'size',
+            name: 'Size',
+            type: 'single',
+            isRequired: true,
+            choices: [
+              OptionChoice(id: 'regular', name: 'Regular', price: 0.0, isDefault: true),
+              OptionChoice(id: 'large', name: 'Large', price: 1.50),
+            ],
+          ),
+        ],
+        addons: [
+          FoodItemAddon(
+            id: 'extra-sauce',
+            name: 'Extra Big Mac Sauce',
+            description: 'Our signature special sauce',
+            price: 0.50,
+          ),
+          FoodItemAddon(
+            id: 'extra-pickles',
+            name: 'Extra Pickles',
+            description: 'More pickles for extra crunch',
+            price: 0.0,
+          ),
+        ],
+        nutritionalInfo: NutritionalInfo(
+          calories: 563,
+          protein: 25.0,
+          carbs: 45.0,
+          fat: 33.0,
+          fiber: 3.0,
+          sugar: 6.0,
+          sodium: 1040,
+        ),
+      ),
+      FoodItem(
+        id: 'large-fries',
+        name: 'French Fries (Large)',
+        description: 'World famous fries made with premium potatoes and sea salt.',
+        price: 3.49,
+        imageUrl: 'https://images.unsplash.com/photo-1576107232684-1279f390859f?w=400',
+        category: 'Sides',
+        tags: ['Popular', 'Crispy'],
+        isPopular: true,
+        preparationTime: 3,
+        rating: 4.5,
+        reviewCount: 2103,
+        options: [],
+        addons: [],
+        nutritionalInfo: NutritionalInfo(
+          calories: 365,
+          protein: 4.0,
+          carbs: 48.0,
+          fat: 17.0,
+          fiber: 4.0,
+          sugar: 0.0,
+          sodium: 246,
+        ),
+      ),
+      FoodItem(
+        id: 'mcnuggets-10',
+        name: 'Chicken McNuggets® (10 pc)',
+        description: 'Tender, juicy chicken McNuggets made with all white meat.',
+        price: 4.99,
+        imageUrl: 'https://images.unsplash.com/photo-1562967914-608f82629710?w=400',
+        category: 'Chicken',
+        tags: ['Popular', 'Protein'],
+        isPopular: true,
+        preparationTime: 5,
+        rating: 4.4,
+        reviewCount: 1876,
+        options: [
+          FoodItemOption(
+            id: 'sauce',
+            name: 'Sauce',
+            type: 'multiple',
+            maxSelections: 2,
+            choices: [
+              OptionChoice(id: 'bbq', name: 'Tangy Barbeque', price: 0.0),
+              OptionChoice(id: 'sweet-sour', name: 'Sweet \'N Sour', price: 0.0),
+              OptionChoice(id: 'ranch', name: 'Creamy Ranch', price: 0.0),
+              OptionChoice(id: 'honey-mustard', name: 'Honey Mustard', price: 0.0),
+            ],
+          ),
+        ],
+        addons: [],
+        nutritionalInfo: NutritionalInfo(
+          calories: 420,
+          protein: 19.0,
+          carbs: 25.0,
+          fat: 25.0,
+          fiber: 1.0,
+          sugar: 0.0,
+          sodium: 560,
+        ),
+      ),
+    ];
+  }
+
+  static List<FoodItem> getChipotleMenu() {
+    return [
+      FoodItem(
+        id: 'chicken-bowl',
+        name: 'Chicken Bowl',
+        description: 'Your choice of freshly grilled meat over rice with beans, salsa, and more.',
+        price: 8.95,
+        imageUrl: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400',
+        category: 'Bowls',
+        tags: ['Popular', 'Customizable'],
+        isPopular: true,
+        preparationTime: 10,
+        rating: 4.6,
+        reviewCount: 2341,
+        options: [
+          FoodItemOption(
+            id: 'rice',
+            name: 'Rice',
+            type: 'single',
+            isRequired: true,
+            choices: [
+              OptionChoice(id: 'white', name: 'White Rice', price: 0.0, isDefault: true),
+              OptionChoice(id: 'brown', name: 'Brown Rice', price: 0.0),
+              OptionChoice(id: 'none', name: 'No Rice', price: 0.0),
+            ],
+          ),
+          FoodItemOption(
+            id: 'beans',
+            name: 'Beans',
+            type: 'single',
+            choices: [
+              OptionChoice(id: 'black', name: 'Black Beans', price: 0.0),
+              OptionChoice(id: 'pinto', name: 'Pinto Beans', price: 0.0),
+              OptionChoice(id: 'none', name: 'No Beans', price: 0.0, isDefault: true),
+            ],
+          ),
+          FoodItemOption(
+            id: 'salsa',
+            name: 'Salsa',
+            type: 'multiple',
+            maxSelections: 3,
+            choices: [
+              OptionChoice(id: 'mild', name: 'Mild Tomato Salsa', price: 0.0),
+              OptionChoice(id: 'medium', name: 'Roasted Chili-Corn Salsa', price: 0.0),
+              OptionChoice(id: 'hot', name: 'Tomatillo Hot Salsa', price: 0.0),
+            ],
+          ),
+        ],
+        addons: [
+          FoodItemAddon(
+            id: 'guacamole',
+            name: 'Guacamole',
+            description: 'Hand-mashed avocados with lime and sea salt',
+            price: 2.30,
+          ),
+          FoodItemAddon(
+            id: 'extra-meat',
+            name: 'Extra Chicken',
+            description: 'Double the protein',
+            price: 4.25,
+          ),
+        ],
+        nutritionalInfo: NutritionalInfo(
+          calories: 630,
+          protein: 45.0,
+          carbs: 40.0,
+          fat: 24.0,
+          fiber: 6.0,
+          sugar: 4.0,
+          sodium: 1070,
+        ),
+      ),
+    ];
+  }
+
+  static List<FoodItem> getStarbucksMenu() {
+    return [
+      FoodItem(
+        id: 'iced-coffee',
+        name: 'Iced Coffee',
+        description: 'Freshly brewed Starbucks® Iced Coffee Blend served chilled and sweetened.',
+        price: 2.45,
+        imageUrl: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400',
+        category: 'Cold Coffees',
+        tags: ['Popular', 'Refreshing'],
+        isPopular: true,
+        preparationTime: 3,
+        rating: 4.2,
+        reviewCount: 1543,
+        options: [
+          FoodItemOption(
+            id: 'size',
+            name: 'Size',
+            type: 'single',
+            isRequired: true,
+            choices: [
+              OptionChoice(id: 'tall', name: 'Tall (12 oz)', price: 0.0),
+              OptionChoice(id: 'grande', name: 'Grande (16 oz)', price: 0.70, isDefault: true),
+              OptionChoice(id: 'venti', name: 'Venti (24 oz)', price: 1.20),
+            ],
+          ),
+          FoodItemOption(
+            id: 'milk',
+            name: 'Milk',
+            type: 'single',
+            choices: [
+              OptionChoice(id: '2percent', name: '2% Milk', price: 0.0, isDefault: true),
+              OptionChoice(id: 'nonfat', name: 'Nonfat Milk', price: 0.0),
+              OptionChoice(id: 'oat', name: 'Oat Milk', price: 0.65),
+              OptionChoice(id: 'almond', name: 'Almond Milk', price: 0.65),
+            ],
+          ),
+        ],
+        addons: [
+          FoodItemAddon(
+            id: 'extra-shot',
+            name: 'Extra Shot',
+            description: 'Add an extra shot of espresso',
+            price: 0.75,
+          ),
+          FoodItemAddon(
+            id: 'vanilla-syrup',
+            name: 'Vanilla Syrup',
+            description: 'Classic vanilla flavor',
+            price: 0.65,
+          ),
+        ],
+        nutritionalInfo: NutritionalInfo(
+          calories: 60,
+          protein: 1.0,
+          carbs: 15.0,
+          fat: 0.0,
+          fiber: 0.0,
+          sugar: 14.0,
+          sodium: 10,
+        ),
+      ),
+    ];
+  }
+
+  static List<FoodItem> getCheesecakeFactoryMenu() {
+    return [
+      FoodItem(
+        id: 'original-cheesecake',
+        name: 'Original Cheesecake',
+        description: 'Our most popular cheesecake! Creamy and rich with a graham cracker crust.',
+        price: 7.95,
+        imageUrl: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400',
+        category: 'Desserts',
+        tags: ['Popular', 'Signature'],
+        isPopular: true,
+        preparationTime: 5,
+        rating: 4.8,
+        reviewCount: 3421,
+        options: [],
+        addons: [
+          FoodItemAddon(
+            id: 'strawberry-topping',
+            name: 'Fresh Strawberry Topping',
+            description: 'Fresh sliced strawberries',
+            price: 1.95,
+          ),
+          FoodItemAddon(
+            id: 'chocolate-drizzle',
+            name: 'Chocolate Drizzle',
+            description: 'Rich chocolate sauce',
+            price: 1.50,
+          ),
+        ],
+        nutritionalInfo: NutritionalInfo(
+          calories: 710,
+          protein: 13.0,
+          carbs: 64.0,
+          fat: 46.0,
+          fiber: 2.0,
+          sugar: 55.0,
+          sodium: 513,
+        ),
+      ),
+    ];
+  }
+
+  static List<FoodItem> getPandaExpressMenu() {
+    return [
+      FoodItem(
+        id: 'orange-chicken',
+        name: 'Orange Chicken',
+        description: 'Crispy chicken pieces covered in a sweet and tangy orange sauce.',
+        price: 4.40,
+        imageUrl: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?w=400',
+        category: 'Entrees',
+        tags: ['Popular', 'Sweet', 'Crispy'],
+        isPopular: true,
+        preparationTime: 12,
+        rating: 4.5,
+        reviewCount: 2876,
+        options: [
+          FoodItemOption(
+            id: 'spice-level',
+            name: 'Spice Level',
+            type: 'single',
+            choices: [
+              OptionChoice(id: 'regular', name: 'Regular', price: 0.0, isDefault: true),
+              OptionChoice(id: 'extra-sauce', name: 'Extra Sauce', price: 0.50),
+            ],
+          ),
+        ],
+        addons: [],
+        nutritionalInfo: NutritionalInfo(
+          calories: 490,
+          protein: 15.0,
+          carbs: 51.0,
+          fat: 23.0,
+          fiber: 2.0,
+          sugar: 18.0,
+          sodium: 820,
+        ),
+      ),
+    ];
+  }
+
+  static User getMockUser() {
+    return User(
+      id: 'user_1',
+      name: 'John Doe',
+      email: 'john.doe@email.com',
+      phone: '+1 (555) 123-4567',
+      profileImage: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400',
+      addresses: [
+        Address(
+          id: 'addr_1',
+          title: 'Home',
+          address: '123 Main Street',
+          city: 'San Francisco',
+          state: 'CA',
+          zipCode: '94105',
+          latitude: 37.7749,
+          longitude: -122.4194,
+          isDefault: true,
+        ),
+        Address(
+          id: 'addr_2',
+          title: 'Work',
+          address: '456 Business Ave',
+          city: 'San Francisco',
+          state: 'CA',
+          zipCode: '94107',
+          latitude: 37.7849,
+          longitude: -122.4094,
+        ),
+      ],
+      paymentMethods: [
+        PaymentMethod(
+          id: 'pm_1',
+          type: 'card',
+          cardNumber: '4111111111111111',
+          cardHolderName: 'John Doe',
+          expiryDate: '12/25',
+          cvv: '123',
+          isDefault: true,
+        ),
+        PaymentMethod(
+          id: 'pm_2',
+          type: 'paypal',
+          isDefault: false,
+        ),
+        PaymentMethod(
+          id: 'pm_3',
+          type: 'venmo',
+          isDefault: false,
+        ),
+      ],
+      createdAt: DateTime.now().subtract(Duration(days: 365)),
+    );
+  }
+
+  static List<String> getFoodCategories() {
+    return [
+      'All',
+      'Fast Food',
+      'Mexican',
+      'Chinese',
+      'Italian',
+      'American',
+      'Japanese',
+      'Indian',
+      'Thai',
+      'Coffee',
+      'Pizza',
+      'Burgers',
+      'Healthy',
+      'Desserts',
+      'Breakfast',
+    ];
+  }
+
+  static List<String> getCuisineTypes() {
+    return [
+      'American',
+      'Chinese',
+      'Italian',
+      'Mexican',
+      'Japanese',
+      'Indian',
+      'Thai',
+      'Korean',
+      'Mediterranean',
+      'Vietnamese',
+      'Greek',
+      'Lebanese',
+      'French',
+      'Spanish',
+    ];
+  }
+
+  static List<String> getPopularSearches() {
+    return [
+      'Pizza',
+      'Burgers',
+      'Sushi',
+      'Chinese',
+      'Mexican',
+      'Italian',
+      'Coffee',
+      'Breakfast',
+      'Healthy',
+      'Fast Food',
+    ];
+  }
+}
